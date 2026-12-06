@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criticality AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Criticality AI</h1>
+    <p class="tagline">AI-powered decision support for responsible automation.</p>
+    <p class="notice">AI-generated assessments are decision support only. Verify before acting; they are not a substitute for professional judgment, especially in medical settings. Do not enter real patient or personal data.</p>
+
+    <form id="form" novalidate>
+      <label for="task">Assessment type</label>
+      <select id="task" name="task">
+        <option value="ecommerce">E-commerce automation (medium criticality)</option>
+        <option value="medical">Medical automation (high criticality)</option>
+        <option value="quantum">AI vs quantum computing (low / medium / high)</option>
+      </select>
+
+      <label for="scenario">Scenario</label>
+      <textarea id="scenario" name="scenario" rows="5"
+                minlength="{{ min_len }}" maxlength="{{ max_len }}"
+                data-min="{{ min_len }}" data-max="{{ max_len }}"
+                placeholder="Describe the workflow you want to automate..."></textarea>
+      <p class="hint"><span id="count">0</span> / {{ max_len }}</p>
+
+      <button type="submit" id="submit">Assess</button>
+    </form>
+
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="results" aria-live="polite"></section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
